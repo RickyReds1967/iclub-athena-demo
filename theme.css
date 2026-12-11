@@ -1,0 +1,28 @@
+/* =========================================================
+   TEMA iClub: unico punto per colori e font.
+   Fonte: iClub Italia Brand Guidelines v1.2 (31/10/2026), sezioni 07-09.
+   Bianco e celestino prevalenti, blu per testi e pulsanti, ciano come accento,
+   oro solo come dettaglio minimo. Niente rosso, magenta, rosa, fucsia.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=Inter:wght@400;500;700&display=swap');
+:root{
+  --brand-primary:#1664C3;      /* Blu azione: CTA, link, badge */
+  --brand-primary-dark:#073B5B; /* Blu profondo: titoli, testo istituzionale */
+  --brand-secondary:#073B5B;
+  --brand-accent:#52BEDD;       /* Ciano: accenti e campiture (non per testo piccolo) */
+  --brand-ink:#16191D;          /* Quasi nero: testo editoriale */
+  --brand-soft:#E9F8FD;         /* Azzurro tenue: sfondi e separatori */
+  --brand-bg:#FFFFFF;           /* Bianco: fondo principale */
+  --brand-surface:#FFFFFF;
+  --brand-line:#d6e9f1;
+  --brand-gold:#C8AC70;         /* solo filetti o piccoli punti, max ~1% superficie */
+  --font-heading:'Alexandria',Arial,sans-serif;
+  --font-body:'Inter',Arial,sans-serif;
+  /* colori schede risposta (solo palette iClub) */
+  --card-concetto:#073B5B;
+  --card-esempio:#1664C3;
+  --card-passo:#2a9cc0;
+  --card-attenzione:#073B5B;
+  --card-dato:#52BEDD;
+  --radius:16px;
+}
