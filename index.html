@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athena | iClub Demo AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%23f96b03%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js/+esm",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+  "talkinghead": "https://cdn.jsdelivr.net/gh/met4citizen/TalkingHead@1.8/modules/talkinghead.mjs"
+} }
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img id="logo" alt="iClub">
+    <div class="brand-text"><span id="brandTagline"></span></div>
+  </div>
+  <div class="status">
+    <span id="modeBadge" class="badge">Modalità demo</span>
+    <button id="btnSettings" class="icon-btn" title="Impostazioni" aria-label="Impostazioni">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M19.4 13a7.7 7.7 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.7 7.7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.5h4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="avatar-col">
+    <div id="avatarBox" class="avatar-box">
+      <div id="avatar3d" class="avatar3d"></div>
+      <div id="avatar2d" class="avatar2d hidden">
+        <div class="img-wrap" id="imgWrap"><img id="avatarImg" alt="Athena"><div id="mouth" class="mouth"></div><div id="jaw" class="jaw"></div></div>
+      </div>
+      <div id="avatarLoading" class="avatar-loading">Caricamento avatar…</div>
+      <div class="avatar-name"><span class="dot" id="speakDot"></span><span id="assistantName">Athena</span></div>
+    </div>
+    <div class="ask">
+      <div class="ask-row">
+        <button id="btnMic" class="mic" title="Detta la domanda" aria-label="Detta la domanda">
+          <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2Z"/></svg>
+        </button>
+        <input id="question" type="text" placeholder="Scrivi o detta una domanda ad Athena…" autocomplete="off">
+        <button id="btnAsk" class="primary">Chiedi</button>
+        <button id="btnStop" class="ghost" title="Ferma">Stop</button>
+      </div>
+      <div id="micHint" class="hint"></div>
+      <div class="quick" id="quick"></div>
+    </div>
+  </section>
+
+  <section class="cards-col">
+    <div class="q-title" id="qTitle"><span class="q-label">Pronta a rispondere</span><h1 id="qText">Fai una domanda sull'AI applicata in azienda</h1></div>
+    <div id="cards" class="cards"></div>
+  </section>
+</main>
+
+<div id="settings" class="modal hidden" role="dialog" aria-modal="true">
+  <form class="modal-card" onsubmit="return false" autocomplete="off">
+    <h2>Impostazioni</h2>
+    <p class="small">Le chiavi restano solo in questo browser (localStorage). Non vengono inviate a nessun server tranne il fornitore scelto.</p>
+    <label>Motore risposte
+      <select id="setProvider">
+        <option value="demo">Modalità demo (risposte preparate, nessuna chiave)</option>
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Anthropic (Claude)</option>
+      </select>
+    </label>
+    <div class="grid2">
+      <label>Chiave OpenAI <input id="setOpenaiKey" type="password" placeholder="sk-…" autocomplete="off"></label>
+      <label>Modello OpenAI <input id="setOpenaiModel" type="text"></label>
+      <label>Chiave Anthropic <input id="setAnthropicKey" type="password" placeholder="sk-ant-…" autocomplete="off"></label>
+      <label>Modello Anthropic <input id="setAnthropicModel" type="text"></label>
+    </div>
+    <label>Voce
+      <select id="setVoice">
+        <option value="browser">Voce del browser (gratis, italiano di Chrome)</option>
+        <option value="openai">Voce OpenAI (più naturale, richiede chiave OpenAI)</option>
+      </select>
+    </label>
+    <label>Avatar
+      <select id="setAvatarMode">
+        <option value="2d">Athena (foto con bocca animata)</option>
+        <option value="3d">3D animato TalkingHead (avatar di esempio, licenza non commerciale)</option>
+      </select>
+    </label>
+    <div class="grid2">
+      <label>Cambia foto avatar 2D <input id="setAvatarFile" type="file" accept="image/*"></label>
+      <label>Bocca (x, y, larghezza in %) <input id="setMouth" type="text" placeholder="53.3, 53, 9"></label>
+    </div>
+    <div class="row-end">
+      <button id="btnTestVoice" type="button" class="ghost">Prova voce</button>
+      <button id="btnClearKeys" type="button" class="ghost">Cancella chiavi</button>
+      <button id="btnSaveSettings" type="button" class="primary">Salva</button>
+    </div>
+  </form>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
